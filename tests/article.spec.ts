@@ -19,7 +19,8 @@ test('article renders the approved headline, subtitle and share metadata', async
   await expect(page.locator('main .byline a')).toHaveAttribute('href', '/about/');
   await expect(page.locator('main .byline-panel')).toContainText(/min read/);
   await expect(page.locator('main header time')).toHaveCount(1);
-  await expect(page.locator('main header time')).toHaveAttribute('datetime', '2026-09-30T08:00:00.000Z');
+  // 08:00 Eastern Daylight Time on 2026-09-30 is 12:00 UTC (UTC−4).
+  await expect(page.locator('main header time')).toHaveAttribute('datetime', '2026-09-30T12:00:00.000Z');
   await expect(page.locator('.byline-meta')).toContainText('Published September 30, 2026');
   await expect(page.locator('.byline-meta')).not.toContainText(/8:00|08:00/);
   for (const selector of ['main h1', 'main .subtitle', 'main .byline', 'main .byline-meta']) {
@@ -45,7 +46,7 @@ test('article renders the approved headline, subtitle and share metadata', async
   expect(structured.headline).toBe('Faster Code, Tougher Tradeoffs');
   expect(structured.description).toBe(description);
   expect(structured.author).toEqual({ '@type': 'Person', name: 'Juan Vistro', url: 'https://juanvistro.com/about/' });
-  expect(structured.datePublished).toBe('2026-09-30T08:00:00.000Z');
+  expect(structured.datePublished).toBe('2026-09-30T12:00:00.000Z');
   expect(structured.dateModified).toBeUndefined();
   const canonicalLink = page.locator('link[rel="canonical"]');
   const canonical = (await canonicalLink.count()) ? await canonicalLink.getAttribute('href') : null;

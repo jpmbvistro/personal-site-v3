@@ -11,8 +11,10 @@ const links = data.links?.filter((link) => link?.label && safeHref(link.url)) ??
 const published = data.publishedAt ? new Date(data.publishedAt) : null;
 const updated = data.updatedAt ? new Date(data.updatedAt) : null;
 const showUpdated = !!updated && !!published && updated > published;
-// Store an exact UTC instant in Tina; render only the calendar date, in UTC.
-const formatDate = (date: Date) => date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+// Tina stores an exact UTC instant; render only the calendar date in the
+// owner's Eastern zone. The IANA zone handles daylight saving automatically.
+const editorialTimeZone = 'America/New_York';
+const formatDate = (date: Date) => date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: editorialTimeZone });
 const minutes = readingTimeMinutes(data.body);
 
 // The hero is a separate editorial field, not a body figure or the social card.

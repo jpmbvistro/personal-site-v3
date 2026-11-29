@@ -51,9 +51,12 @@ left edge, and the subtitle and byline sit close to the title.
 
 `publishedAt` is editable in Tina as a date-and-time field
 (`ui.timeFormat: 'h:mm A'`, stored in UTC). The owner-specified instant is
-`2026-09-30T08:00:00.000Z` — **08:00 UTC**, because no time zone was specified.
-The page renders only `Published September 30, 2026 · <minutes> min read` in
-UTC; the machine-readable JSON-LD keeps the full instant. A separate
+**08:00 Eastern** on 2026-09-30, which is during daylight saving (EDT, UTC−4),
+so the stored value is `2026-09-30T12:00:00.000Z`. The page formats the date
+with the IANA zone `America/New_York`, so daylight saving transitions are
+handled without a manual offset; it renders only
+`Published September 30, 2026 · <minutes> min read`. The machine-readable
+JSON-LD keeps the full UTC instant. A separate
 `Last updated <date>` line appears only for a later `updatedAt`. The article
 remains `draft: true`: this date is metadata, not a schedule, and the public
 route stays 404 until the owner publishes.
