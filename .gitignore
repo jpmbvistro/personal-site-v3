@@ -10,3 +10,5 @@ playwright-report/
 test-results/
 .DS_Store
 .vercel/
+# Skillshare-generated project skill links
+/.opencode/skills/

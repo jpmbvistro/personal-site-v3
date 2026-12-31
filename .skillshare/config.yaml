@@ -1,0 +1,10 @@
+# Native Skillshare project configuration for shared skills.
+targets:
+  - opencode
+skills:
+  - name: github-playbook
+    source: github.com/jpmbvistro/asterism-ops/.agents/skills/github-playbook
+    branch: main
+  - name: lore
+    source: github.com/jpmbvistro/lore/skills/lore
+    branch: main

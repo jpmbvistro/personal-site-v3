@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "github-playbook": {
+      "source": "github.com/jpmbvistro/asterism-ops/.agents/skills/github-playbook",
+      "commit": "ab508dfa9469673efffc3ef69ae1fa3294ca9e1f",
+      "tree_hash": "280998702fc50c3583ef4ef0e93577d347d79e84"
+    },
+    "lore": {
+      "source": "github.com/jpmbvistro/lore/skills/lore",
+      "commit": "d5773112cbb22f82a3e8b67b8a1030918f7879ff",
+      "tree_hash": "0d10ff9f1984ce60fcfb1fdcc6d0d47767458aae"
+    }
+  }
+}
